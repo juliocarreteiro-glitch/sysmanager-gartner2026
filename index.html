@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SysManager · Qualificação BANT · Gartner DA 2026</title>
+  <meta name="description" content="Questionário BANT da SysManager para o Gartner Data & Analytics Summit 2026." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══ TELA 0: BOAS-VINDAS ═══ -->
+  <section id="screen-0" class="screen screen-welcome active">
+    <div class="welcome-inner">
+      <div class="logo-block">
+        <img src="logo-white.svg" alt="SysManager" class="logo-svg" />
+        <div class="logo-tagline">Integrando Mundos</div>
+      </div>
+
+      <div class="event-badge">Gartner Data &amp; Analytics 2026</div>
+
+      <h1 class="welcome-title">Sua empresa está pronta<br/>para escalar IA?</h1>
+      <p class="welcome-subtitle">Responda 10 perguntas e descubra onde você está na jornada de transformação com IA.</p>
+
+      <div class="prize-box">
+        <span class="prize-icon">🏆</span>
+        <div class="prize-content">
+          <p class="prize-main">Preencha o questionário e concorra ao<br/><strong>Prêmio Especial SysManager!</strong></p>
+          <p class="prize-sub">O ganhador será anunciado ao final do evento.</p>
+        </div>
+      </div>
+
+      <button id="btn-start" class="btn btn-cta btn-large" onclick="startApp()">
+        Quero participar →
+      </button>
+
+      <p class="welcome-footer">Leva apenas ~3 minutos &nbsp;·&nbsp; Suas respostas são confidenciais</p>
+    </div>
+  </section>
+
+  <!-- ═══ TELA 1: IDENTIFICAÇÃO ═══ -->
+  <section id="screen-1" class="screen screen-form">
+    <div class="screen-header">
+      <img src="logo-color.svg" alt="SysManager" class="logo-small-svg" />
+      <div class="step-indicator">Identificação</div>
+      <button class="btn-reset" onclick="resetApp()" title="Voltar ao início">↩ Voltar ao início</button>
+    </div>
+    <div class="screen-body">
+      <h2 class="screen-title">Antes de começar, nos conte quem você é</h2>
+      <p class="screen-subtitle">Campos obrigatórios para participar do sorteio do prêmio.</p>
+
+      <form id="form-identification" class="id-form" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="f-nome">Nome completo *</label>
+            <input type="text" id="f-nome" name="nome" placeholder="Seu nome completo" autocomplete="name" />
+            <span class="field-error" id="err-nome"></span>
+          </div>
+          <div class="form-group">
+            <label for="f-email">E-mail corporativo *</label>
+            <input type="email" id="f-email" name="email" placeholder="voce@empresa.com.br" autocomplete="email" />
+            <span class="field-error" id="err-email"></span>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="f-telefone">Telefone / WhatsApp *</label>
+            <input type="tel" id="f-telefone" name="telefone" placeholder="(11) 99999-9999" autocomplete="tel" maxlength="15" />
+            <span class="field-error" id="err-telefone"></span>
+          </div>
+          <div class="form-group">
+            <label for="f-empresa">Empresa *</label>
+            <input type="text" id="f-empresa" name="empresa" placeholder="Nome da empresa" autocomplete="organization" />
+            <span class="field-error" id="err-empresa"></span>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="f-cargo">Cargo / Função *</label>
+            <select id="f-cargo" name="cargo">
+              <option value="">Selecione seu cargo</option>
+              <option value="C-Level (CEO/CTO/CIO/CDO/CPO)">C-Level (CEO/CTO/CIO/CDO/CPO)</option>
+              <option value="VP / Diretor">VP / Diretor</option>
+              <option value="Gerente / Coordenador">Gerente / Coordenador</option>
+              <option value="Analista / Especialista">Analista / Especialista</option>
+              <option value="Outro">Outro</option>
+            </select>
+            <span class="field-error" id="err-cargo"></span>
+          </div>
+          <div class="form-group">
+            <label for="f-setor">Área de atuação da empresa *</label>
+            <select id="f-setor" name="setor">
+              <option value="">Selecione a área</option>
+              <option value="BFSI">BFSI (Bancos / Seguros / Fintechs)</option>
+              <option value="Energia & Utilities">Energia &amp; Utilities</option>
+              <option value="Óleo e Gás">Óleo e Gás</option>
+              <option value="CME">CME (Consumer, Media &amp; Entertainment)</option>
+              <option value="Governo">Governo</option>
+              <option value="Varejo">Varejo</option>
+              <option value="Saúde">Saúde</option>
+              <option value="Indústria">Indústria</option>
+              <option value="TI / Tecnologia">TI / Tecnologia</option>
+              <option value="Outros">Outros</option>
+            </select>
+            <span class="field-error" id="err-setor"></span>
+          </div>
+        </div>
+        <div class="form-row form-row-single">
+          <div class="form-group">
+            <label for="f-setor-interno">Setor em que você atua na empresa *</label>
+            <input type="text" id="f-setor-interno" name="setor_interno" placeholder="Ex: Financeiro, TI, Marketing, RH, Corporativo..." maxlength="80" />
+            <span class="field-error" id="err-setor-interno"></span>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" id="btn-continuar" class="btn btn-primary btn-large" onclick="validateAndContinue()">
+            Continuar →
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ═══ TELA 2: QUESTIONÁRIO ═══ -->
+  <section id="screen-2" class="screen screen-quiz">
+    <div class="screen-header">
+      <img src="logo-color.svg" alt="SysManager" class="logo-small-svg" />
+      <div class="progress-wrapper">
+        <div class="progress-bar-bg">
+          <div id="progress-bar" class="progress-bar-fill" style="width:10%"></div>
+        </div>
+        <span id="progress-label" class="progress-label">1 / 10</span>
+      </div>
+      <button class="btn-reset" onclick="resetApp()" title="Voltar ao início">↩ Voltar ao início</button>
+    </div>
+
+    <div class="quiz-scroll-area">
+      <div id="quiz-container" class="quiz-container">
+        <!-- Questions injected by JS -->
+      </div>
+    </div>
+
+    <div class="quiz-nav">
+      <button id="btn-prev" class="btn btn-ghost quiz-nav-prev" onclick="prevQuestion()" style="display:none">← Anterior</button>
+      <button id="btn-next" class="btn btn-primary btn-large" onclick="nextQuestion()" disabled>Próxima →</button>
+    </div>
+  </section>
+
+  <!-- ═══ TELA 3: PROCESSAMENTO ═══ -->
+  <section id="screen-3" class="screen screen-processing">
+    <div class="processing-inner">
+      <div class="spinner"></div>
+      <h2 class="processing-title">Analisando seu perfil de maturidade em IA...</h2>
+      <p class="processing-sub">Salvando suas respostas com segurança</p>
+    </div>
+  </section>
+
+  <!-- ═══ TELA 4: RESULTADO ═══ -->
+  <section id="screen-4" class="screen screen-result">
+    <div class="screen-header result-header">
+      <img src="logo-color.svg" alt="SysManager" class="logo-small-svg" />
+      <button class="btn-reset" onclick="resetApp()" title="Voltar ao início">↩ Voltar ao início</button>
+    </div>
+    <div class="result-body">
+      <h2 id="result-title" class="result-title"></h2>
+      <p id="result-message" class="result-message"></p>
+
+      <div class="result-prize">
+        <span class="prize-icon-sm">🏆</span>
+        <p>Você está participando do sorteio do <strong>Prêmio Especial SysManager!</strong> Boa sorte!</p>
+      </div>
+
+      <div id="retry-error" class="retry-error" style="display:none">
+        <p>⚠️ Não conseguimos salvar suas respostas. <button class="btn-link" onclick="retrySubmit()">Tentar novamente</button></p>
+      </div>
+
+      <button id="btn-new" class="btn btn-primary btn-large" onclick="resetApp()">
+        Novo participante →
+      </button>
+
+      <div class="result-footer">
+        <img src="logo-color.svg" alt="SysManager" class="result-logo-svg" />
+        <a href="https://sysmanager.com.br" target="_blank" rel="noopener" class="result-site">sysmanager.com.br</a>
+      </div>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
